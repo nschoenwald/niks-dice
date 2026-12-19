@@ -2,7 +2,7 @@ import { DiceSystem } from "../../dice-so-nice/api.js";
 import { SETS, addGlowToShader } from "./sets.js";
 
 const MODULE_ID = "niks-dice";
-const DICE = ["d2", "d4", "d6", "d8", "d10", "d12", "d20", "d100"];
+const DICE = ["d2", "d4", "d6", "d8", "d10", "d12", "d20", "d100", "df"];
 
 /**
  * Let the light of a set move. Dice So Nice provides the running time.

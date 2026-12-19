@@ -4,7 +4,8 @@ import { HDRLoader } from "/viewer/vendor/addons/loaders/HDRLoader.js";
 import { SETS, addGlowToShader } from "/scripts/sets.js";
 import { CANDIDATES, SHIPPED } from "/viewer/candidates.js";
 
-const DICE = ["d4", "d6", "d8", "d10", "d100", "d12", "d20", "d2"];
+const DICE = ["d4", "d6", "d8", "d10", "d100", "d12", "d20", "d2", "df"];
+const SHAPE = { d100: "d10", df: "d6" }; // dice that use the shape of another die
 const CHOICES = { include: "Include", maybe: "Maybe", no: "No" };
 const $ = id => document.getElementById(id);
 const sets = [
@@ -137,7 +138,7 @@ function dispose(group) {
 
 /** Rotation that puts a value on top, upright for the viewer. */
 function facing(die, value) {
-    const list = faces[die === "d100" ? "d10" : die];
+    const list = faces[SHAPE[die] ?? die];
     const face = list.find(f => f.value === value);
     const n = new THREE.Vector3(...face.n), up = new THREE.Vector3(...face.up);
     if (die === "d4") { // the rolled number is at the corner that points up
@@ -149,7 +150,7 @@ function facing(die, value) {
     return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, n, up.negate()).transpose());
 }
 
-const highest = die => faces[die === "d100" ? "d10" : die].length;
+const highest = die => (die === "df" ? 3 : faces[SHAPE[die] ?? die].length); // fudge: 1 minus, 2 blank, 3 plus
 const turn = (x, y) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, 0, "YXZ"));
 
 /** A die in two wrappers: the outer one is moved and turned, the inner one shows a value. */
@@ -348,7 +349,7 @@ function roll() {
 
 function arrange() {
     const w = $("view").clientWidth, h = $("view").clientHeight;
-    const columns = w > h * 0.9 ? 4 : 2, rows = DICE.length / columns;
+    const columns = w > h * 0.9 ? 5 : 3, rows = Math.ceil(DICE.length / columns);
     const cell = mode === "rolled" ? 150 : Math.min(w / columns, h / rows);
     shown.children.forEach((die, i) => {
         die.visible = !solo || solo === die.name;
@@ -356,7 +357,8 @@ function arrange() {
             die.position.set(0, 0, 0);
             die.scale.setScalar(Math.min(w, h) / 270 * zoom);
         } else {
-            die.position.set((i % columns - (columns - 1) / 2) * cell, 0, (Math.floor(i / columns) - (rows - 1) / 2) * cell);
+            const inRow = Math.min(columns, DICE.length - Math.floor(i / columns) * columns);
+            die.position.set((i % columns - (inRow - 1) / 2) * cell, 0, (Math.floor(i / columns) - (rows - 1) / 2) * cell);
             die.scale.setScalar(mode === "rolled" ? 0.5 : cell / 250);
         }
         if (mode === "rolled") {

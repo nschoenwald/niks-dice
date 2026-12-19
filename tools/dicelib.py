@@ -283,8 +283,33 @@ def labels(die):
     return str
 
 
+FUDGE = ["-", "", "+"]  # d6 faces 1 to 3, again on 4 to 6: Dice So Nice turns the face 1, 2 or 3 up for -1, 0 or +1
+
+
+def fudge_sdf(surf, font, scale=1.0):
+    """Like numeral_sdf, for the signs of a fudge die. Drawn here because not every font has a minus sign."""
+    out = np.full(len(surf.idx), -60.0, F)
+    L, T, R = 23 * scale, 3.8 if "marcellus" in font else 5.2, 1.2  # half length, half width, corner radius
+    # straight bars on purpose: with wider ends, the plus looks like an Iron Cross
+
+    def bar(a, b):
+        d = np.stack([np.abs(a) - L + R, np.abs(b) - T + R], 1)
+        return R - (np.hypot(*np.maximum(d, 0).T) + np.minimum(d.max(1), 0))
+
+    for fi, f in enumerate(surf.faces):
+        sign = FUDGE[(f.value - 1) % 3]
+        if not sign:
+            continue
+        m = surf.face == fi
+        x, y = (surf.xy[m] - f.center).T
+        out[m] = bar(x, y) if sign == "-" else np.maximum(bar(x, y), bar(y, x))
+    return out
+
+
 def numeral_sdf(surf, die, font, scale=1.0):
     """Distance to the numerals for every texel, in units, positive inside."""
+    if die == "df":
+        return fudge_sdf(surf, font, scale)
     out = np.full(len(surf.idx), -60.0, F)
     H, W, dy = LETTER[die]
     H, W = H * scale, W * scale

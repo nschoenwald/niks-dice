@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the dice models of niks-dice: one .glb per die, everything procedural..
+"""Builds the dice models of niks-dice: one .glb per die, everything procedural.
 
     python build_dice.py <output folder> [--sets a,b | --sets candidates] [--dice d6,d20] [--jobs 4]
 """
@@ -9,7 +9,8 @@ import numpy as np
 from candidates import CANDIDATES
 from dicelib import *
 
-DICE = ["d2", "d4", "d6", "d8", "d10", "d100", "d12", "d20"]
+DICE = ["d2", "d4", "d6", "d8", "d10", "d100", "d12", "d20", "df"]
+SHAPE = dict(d100="d10", df="d6")  # dice that use the shape of another die
 
 
 # Every set returns colour, height (units), metalness, roughness and glow for all texels.
@@ -285,7 +286,7 @@ if __name__ == "__main__":
     o = ap.parse_args()
     dice = o.dice.split(",")
     sets = [s for k in o.sets.split(",") for s in (CANDIDATES if k == "candidates" else [k])]
-    jobs = [("d10" if d == "d100" else d, [d], [s], o.out) for d in dice for s in sets]
+    jobs = [(SHAPE.get(d, d), [d], [s], o.out) for d in dice for s in sets]
     with Pool(o.jobs, maxtasksperchild=4) as pool:
         for line in pool.imap_unordered(job, jobs):
             print(line, flush=True)

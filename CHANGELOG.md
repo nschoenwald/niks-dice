@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.1.0] - 2026-12-19
+
+### Added
+- **Fudge dice:** all 38 sets now have a matching fudge die (Fate die) with plus, minus and blank faces.
+
 ## [14.0.0] - 2026-12-19
 
 First release.
