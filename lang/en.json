@@ -1,0 +1,48 @@
+{
+  "NIKS_DICE": {
+    "Group": "Nik's Dice",
+    "Sets": {
+      "wormhollow": "Wormhollow",
+      "emberheart": "Emberheart",
+      "starfall": "Starfall",
+      "runeforged": "Runeforged",
+      "rimefrost": "Rimefrost",
+      "malachite": "Malachite Crown",
+      "crimsonpact": "Crimson Pact",
+      "tidecaller": "Tidecaller",
+      "stormcaller": "Stormcaller",
+      "arcanum": "Arcanum",
+      "aurora": "Aurora",
+      "gravemist": "Gravemist",
+      "voidglass": "Voidglass",
+      "ooze": "Ooze",
+      "reddragon": "Red Dragon",
+      "greendragon": "Green Dragon",
+      "bluedragon": "Blue Dragon",
+      "golddragon": "Gold Dragon",
+      "thousandeyes": "Thousand Eyes",
+      "mindmaze": "Mindmaze",
+      "geode": "Geode",
+      "opal": "Fire Opal",
+      "sunkentemple": "Sunken Temple",
+      "kintsugi": "Kintsugi",
+      "nightmarble": "Night Marble",
+      "amberlight": "Amberlight",
+      "cathedral": "Cathedral",
+      "clockwork": "Clockwork",
+      "damascus": "Damascus",
+      "chainmail": "Chainmail",
+      "rustbound": "Rustbound",
+      "verdigris": "Verdigris",
+      "saddler": "Saddler",
+      "cartographer": "Cartographer",
+      "elderwood": "Elderwood",
+      "thornwood": "Thornwood",
+      "moonpetal": "Moonpetal",
+      "carnival": "Carnival"
+    },
+    "Settings": {
+      "AnimatedGlow": "Animated glow"
+    }
+  }
+}

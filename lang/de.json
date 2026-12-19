@@ -1,0 +1,48 @@
+{
+  "NIKS_DICE": {
+    "Group": "Niks Würfel",
+    "Sets": {
+      "wormhollow": "Wurmfraß",
+      "emberheart": "Glutherz",
+      "starfall": "Sternenfall",
+      "runeforged": "Runenschmiede",
+      "rimefrost": "Raureif",
+      "malachite": "Malachitkrone",
+      "crimsonpact": "Blutpakt",
+      "tidecaller": "Gezeitenrufer",
+      "stormcaller": "Sturmrufer",
+      "arcanum": "Arkanum",
+      "aurora": "Polarlicht",
+      "gravemist": "Grabnebel",
+      "voidglass": "Leerenglas",
+      "ooze": "Schleim",
+      "reddragon": "Roter Drache",
+      "greendragon": "Grüner Drache",
+      "bluedragon": "Blauer Drache",
+      "golddragon": "Goldener Drache",
+      "thousandeyes": "Tausend Augen",
+      "mindmaze": "Gedankenlabyrinth",
+      "geode": "Geode",
+      "opal": "Feueropal",
+      "sunkentemple": "Versunkener Tempel",
+      "kintsugi": "Kintsugi",
+      "nightmarble": "Nachtmarmor",
+      "amberlight": "Bernsteinlicht",
+      "cathedral": "Kathedrale",
+      "clockwork": "Uhrwerk",
+      "damascus": "Damaststahl",
+      "chainmail": "Kettenhemd",
+      "rustbound": "Rostfraß",
+      "verdigris": "Grünspan",
+      "saddler": "Sattlerei",
+      "cartographer": "Kartograf",
+      "elderwood": "Urholz",
+      "thornwood": "Dornenwald",
+      "moonpetal": "Mondblüte",
+      "carnival": "Jahrmarkt"
+    },
+    "Settings": {
+      "AnimatedGlow": "Animiertes Leuchten"
+    }
+  }
+}

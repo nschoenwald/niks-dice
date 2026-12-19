@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+.venv/
+
+# Release archives
+*.zip
+
+# Markdown: ignore all, except the docs published with the repo
+*.md
+!README.md
+!CHANGELOG.md
+
+# AI translations without human review: kept locally, never shipped
+/lang-unreviewed/
+
+# Review page: candidate models and choices stay local
+/candidates/
+/tools/viewer/picks.json*

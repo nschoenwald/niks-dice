@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dice review</title>
+<link rel="stylesheet" href="/viewer/style.css">
+<script type="importmap">{ "imports": { "three": "/viewer/vendor/three.module.min.js" } }</script>
+<script type="module" src="/viewer/viewer.js"></script>
+</head>
+<body>
+<header>
+  <h1>Dice review</h1>
+  <div class="filters" id="filters" role="group" aria-label="Filter by choice"></div>
+  <label>Theme <select id="theme"></select></label>
+  <label>Light <select id="light">
+    <option value="foyer_1k">Foyer (default)</option>
+    <option value="shanghai_bund_1k">City at night</option>
+    <option value="warm_restaurant_night_1k">Warm restaurant</option>
+  </select></label>
+  <label>Table <select id="table">
+    <option value="#57524b">Stone</option>
+    <option value="#22252b">Dark slate</option>
+    <option value="#234536">Green felt</option>
+    <option value="#5b3a22">Wood</option>
+    <option value="#c9b88f">Parchment map</option>
+  </select></label>
+  <span id="status" role="status"></span>
+</header>
+<main id="grid"></main>
+<dialog id="detail" aria-labelledby="name">
+  <div class="stage"><canvas id="view"></canvas><p id="hint"></p></div>
+  <aside>
+    <p id="tag"></p>
+    <h2 id="name" tabindex="-1"></h2>
+    <p id="text"></p>
+    <div class="choices" id="choices"></div>
+    <label class="note">Note <textarea id="note" rows="4" placeholder="What should change?"></textarea></label>
+    <div class="modes" role="group" aria-label="View">
+      <button type="button" id="free">Turn around</button>
+      <button type="button" id="rolled">As rolled</button>
+    </div>
+    <button type="button" id="roll">Roll again</button>
+    <label class="check"><input type="checkbox" id="animate" checked> Animated glow</label>
+    <div class="nav"><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button></div>
+    <button type="button" id="close">Back to all sets</button>
+    <p class="keys"><kbd>1</kbd> include <kbd>2</kbd> maybe <kbd>3</kbd> no <kbd>←</kbd><kbd>→</kbd> browse <kbd>R</kbd> roll <kbd>Esc</kbd> back</p>
+  </aside>
+</dialog>
+</body>
+</html>
