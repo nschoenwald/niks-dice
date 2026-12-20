@@ -1152,6 +1152,26 @@ def desertmirage(S, n, die):
     return L.number("#3c0f24", 0, .45, -.7, None, "#ffe9c0").out()
 
 
+# ---------------------------------------------------------------- classics
+BASIC = {  # body, numbers: the colours of the dice in the first boxes, one per die type
+    "d4": ("#efb00c", "#15120c"), "d6": ("#ea3a12", "#fbf6ea"), "d8": ("#07754a", "#fbf6ea"), "d10": ("#4b1a5c", "#fbf6ea"),
+    "d100": ("#17171d", "#fbf6ea"), "d12": ("#1272cc", "#fbf6ea"), "d20": ("#f1e7d0", "#15141a"),
+    "d2": ("#a3121f", "#fbf6ea"), "df": ("#8b9097", "#15141a")}
+
+
+def basic(S, n, die):
+    """Plain plastic with painted, engraved numbers."""
+    P = S.P
+    body, ink = BASIC[die]
+    g = fbm(P * .05, 3, 4)
+    L = Look(n, np.clip(rgb(body) * (1 + g * .05)[:, None], 0, 1), np.clip(.36 + g * .06, 0, 1), h=noise(P * .035, 9) * .12)
+    L.emis = L.base * .03  # a little light inside the plastic
+    worn = smooth(.42, .6, noise(P * .9, 12) + .25 * noise(P * .2, 5)) * .35  # the paint does not cover perfectly
+    L.number(ink, 0, .5, -.9)
+    L.base = cmix(L.base, body, worn * smooth(-.3, .3, n))
+    return L.out()
+
+
 CIN = "cinzel-latin-800-normal"
 MAR = "marcellus-latin-400-normal"
 gloss = clear(.3, .32)
@@ -1187,6 +1207,7 @@ CONCEPTS = {
     "autumncourt": dict(fn=autumncourt, font="almendra" + _),
     "coralreef": dict(fn=coralreef, font="alegreya" + _, ext=gloss),
     "desertmirage": dict(fn=desertmirage, font="alegreya" + _),
+    "basic": dict(fn=basic, font="engraved", scale=1.14, soft=1.5),
 }
 for c in CONCEPTS.values():
     c.setdefault("scale", 1.0)

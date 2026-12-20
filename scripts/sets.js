@@ -86,7 +86,8 @@ export const SETS = [
     // The two liquids glow in turn
     { id: "alchemist", glow: "0.85 + 0.4 * sin(t * 1.3 + dot(p, vec3(0.05, 0.04, 0.06)) + (c.r > c.b ? 0.0 : 3.14))" },
     { id: "autumncourt" },
-    { id: "coralreef" }
+    { id: "coralreef" },
+    { id: "basic" }
 ];
 
 /**

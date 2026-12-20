@@ -61,7 +61,8 @@ export const SHIPPED = {
     tapestry: ["Royal Tapestry", "Woven burgundy and gold with lilies and heraldic borders.", "Craft"],
     alchemist: ["Alchemist", "Brass fittings around two liquids that swirl into each other.", "Craft"],
     autumncourt: ["Autumn Court", "Layers of red, orange and golden leaves with copper numbers.", "Nature and fey"],
-    coralreef: ["Coral Reef", "Corals, shells and starfish in clear turquoise water.", "Nature and fey"]
+    coralreef: ["Coral Reef", "Corals, shells and starfish in clear turquoise water.", "Nature and fey"],
+    basic: ["Basic", "Plain plastic like in the first boxes, with a color for each die type.", "Classic"]
 };
 
 // ["id", "Name", "Description", "Theme", "optional glow, see scripts/sets.js"]

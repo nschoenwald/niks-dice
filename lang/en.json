@@ -61,7 +61,8 @@
       "tapestry": "Royal Tapestry",
       "alchemist": "Alchemist",
       "autumncourt": "Autumn Court",
-      "coralreef": "Coral Reef"
+      "coralreef": "Coral Reef",
+      "basic": "Basic"
     },
     "Settings": {
       "AnimatedGlow": "Animated glow"

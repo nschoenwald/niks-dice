@@ -1,7 +1,7 @@
 {
   "id": "niks-dice",
   "title": "Nik's Dice",
-  "description": "<p>60 original 3D dice sets for Dice So Nice: dragon scales, molten rock, night sky, stained glass, treasure, a hungry mimic and many more, 26 of them with animated glow.</p>",
+  "description": "<p>61 original 3D dice sets for Dice So Nice: dragon scales, molten rock, night sky, stained glass, treasure, a hungry mimic, plain classic plastic and many more, 26 of them with animated glow.</p>",
   "url": "https://github.com/nschoenwald/niks-dice",
   "manifest": "https://github.com/nschoenwald/niks-dice/releases/latest/download/module.json",
   "download": "https://github.com/nschoenwald/niks-dice/releases/latest/download/module.zip",
@@ -9,7 +9,7 @@
   "readme": "README.md",
   "changelog": "CHANGELOG.md",
   "license": "LICENSE",
-  "version": "14.2.0",
+  "version": "14.3.0",
   "authors": [
     {
       "name": "nikolai.sw"

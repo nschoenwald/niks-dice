@@ -1,14 +1,22 @@
 # Nik's Dice
 
-60 original 3D dice sets for **[Dice So Nice](https://gitlab.com/riccisi/foundryvtt-dice-so-nice)**.
+61 original 3D dice sets for **[Dice So Nice](https://gitlab.com/riccisi/foundryvtt-dice-so-nice)**.
 
-![The d20 of all 60 dice sets](docs/preview.webp)
+![The d20 of 60 dice sets](docs/preview.webp)
 
 ---
 
 ## The sets
 
 ✨ = animated glow, can be turned off
+
+### Classic
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/basic.webp" alt="Basic: all nine dice"><br><b>Basic</b><br>Plain plastic like in the first boxes, with a color for each die type.</td>
+</tr>
+</table>
 
 ### Magic
 

@@ -264,12 +264,14 @@ ALL = {**SETS, **CANDIDATES, **CONCEPTS}
 
 def job(a):
     shape, dice, sets, out = a
-    surf, log = Surface(shape), []
+    surfs, log = {}, []
     K = 3 if shape in ("d4", "d6", "d8") else 4 if shape == "d2" else 2
     for die in dice:
         for s in sets:
             t = time.time()
             c = ALL[s]
+            soft = c.get("soft", 1.0)  # rounder edges than usual
+            surf = surfs.get(soft) or surfs.setdefault(soft, Surface(shape, soft))
             n = numeral_sdf(surf, die, c["font"], c["scale"])
             m = dict(zip(("base", "h", "metal", "rough", "emis"), c["fn"](surf, n, die)))
             os.makedirs(os.path.join(out, s), exist_ok=True)

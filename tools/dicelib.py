@@ -29,10 +29,10 @@ class Face:
     pass
 
 
-def load_faces(shape):
+def load_faces(shape, soft=1.0):
     """Faces of a shape: outline in a local (right, up) frame that matches Dice So Nice's label orientation."""
     raw = json.load(open(os.path.join(HERE, "faces.json")))[shape]
-    r = RADIUS[shape]
+    r = RADIUS[shape] * soft
     N = norm(np.array([f["n"] for f in raw], float))
     if shape == "d2":
         faces = []
@@ -133,9 +133,9 @@ def layout(faces, r):
 class Surface:
     """All texels of a die: position P, normal N, face-local xy, distance e to the (rounded) edge."""
 
-    def __init__(self, shape):
+    def __init__(self, shape, soft=1.0):
         self.shape = shape
-        self.faces, self.r = faces, r = load_faces(shape)
+        self.faces, self.r = faces, r = load_faces(shape, soft)
         self.s = s = layout(faces, r)
         cols = {k: [] for k in ("idx", "P", "N", "xy", "e", "u", "corner", "face")}
         for fi, f in enumerate(faces):
@@ -251,8 +251,56 @@ def _font(name, px, _c={}):
     return _c[k]
 
 
+def _digits():
+    """Plain figures as if cut with a round tool: strokes in a box of height 1 and a width of about 0.6, y up."""
+    def arc(cx, cy, rx, ry, a, b):
+        t = np.radians(np.linspace(a, b, 60))
+        return [(cx + rx * np.cos(v), cy + ry * np.sin(v)) for v in t]
+
+    t = np.linspace(0, 1, 40)
+    stem = [((1 - v) ** 2 * .47 + 2 * v * (1 - v) * .03, (1 - v) ** 2 + 2 * v * (1 - v) * .8 + v * v * .31) for v in t]
+    six = [arc(.3, .31, .3, .31, 0, 360), stem]
+    return {
+        "0": [arc(.3, .5, .3, .5, 0, 360)], "1": [[(0, .77), (.25, 1), (.25, 0)]],
+        "2": [arc(.3, .71, .29, .29, 165, -38) + [(0, 0), (.6, 0)]],
+        "3": [arc(.28, .76, .26, .24, 150, -90) + arc(.28, .26, .31, .26, 90, -150)],
+        "4": [[(.45, 0), (.45, 1), (0, .3), (.63, .3)]],
+        "5": [[(.55, 1), (.1, 1)] + arc(.28, .32, .31, .32, 135, -145)],
+        "6": six, "7": [[(0, 1), (.58, 1), (.18, 0)]],
+        "8": [arc(.3, .76, .25, .24, 0, 360), arc(.3, .26, .3, .26, 0, 360)],
+        "9": [[(.6 - x, 1 - y) for x, y in s] for s in six]}
+
+
+def engraved_sdf(text, mark=None):
+    """Like text_sdf, with the figures of _digits. mark: "dot" or "line" for 6 and 9."""
+    M, H, T = 160, 360, 66  # margin, height of the strokes, width of the strokes
+    D, x, strokes = _digits(), 0, []
+    for ch in text:
+        strokes += [[(x + a, b) for a, b in s] for s in D[ch]]
+        x += max(a for s in D[ch] for a, b in s) + .3
+    w, h = int((x - .3) * H) + T, H + T
+    im = Image.new("L", (w + 2 * M, h + 2 * M), 0)
+    dr = ImageDraw.Draw(im)
+
+    def draw(pts):
+        dr.line(pts, fill=255, width=T, joint="curve")
+        for a, b in pts:
+            dr.ellipse((a - T / 2, b - T / 2, a + T / 2, b + T / 2), fill=255)
+
+    for s in strokes:
+        draw([(M + T / 2 + a * H, M + T / 2 + (1 - b) * H) for a, b in s])
+    if mark == "line":
+        draw([(M + w * .2, M + h + 55), (M + w * .8, M + h + 55)])
+    elif mark == "dot":
+        draw([(M + w + 42, M + h - T / 2)] * 2)
+    a = np.asarray(im) > 127
+    return (ndimage.distance_transform_edt(a) - ndimage.distance_transform_edt(~a)).astype(F), h, w, M
+
+
 def text_sdf(text, font, underline=False):
     """Signed distance field of a label (positive inside). Returns the field, ink height and width in pixels."""
+    if font == "engraved":
+        return engraved_sdf(text, underline)
     M = 160
     f = _font(font, 420)
     x0, y0, x1, y1 = f.getbbox(text)
@@ -326,7 +374,10 @@ def numeral_sdf(surf, die, font, scale=1.0):
         else:
             marks.append((text(f.value), f.center + [0, dy], np.array([0., 1.])))
         for t, c, up in marks:
-            sdf, h, w, M = text_sdf(t, font, t in ("6", "9") and die in ("d10", "d12", "d20"))
+            mark = t in ("6", "9") and die in ("d10", "d12", "d20")
+            if font == "engraved" and t in ("6", "9"):
+                mark = {"d10": "line", "d8": "dot", "d12": "dot", "d20": "dot"}.get(die)
+            sdf, h, w, M = text_sdf(t, font, mark)
             k = min(H / h, W / w)
             right = np.array([up[1], -up[0]])
             q = p - c

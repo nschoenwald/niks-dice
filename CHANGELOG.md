@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.3.0] - 2026-12-20
+
+### Added
+- **New dice set "Basic":** plain plastic dice like in the first roleplaying boxes, with simple engraved numbers and a color for each die type: yellow d4, orange d6, green d8, purple d10, black d100, blue d12 and white d20. The d2 is red and the fudge die gray.
+
 ## [14.2.0] - 2026-12-20
 
 ### Added
