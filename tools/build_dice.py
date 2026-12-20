@@ -7,6 +7,7 @@ import argparse, os, time
 from multiprocessing import Pool
 import numpy as np
 from candidates import CANDIDATES
+from concepts import CONCEPTS
 from dicelib import *
 
 DICE = ["d2", "d4", "d6", "d8", "d10", "d100", "d12", "d20", "df"]
@@ -258,7 +259,7 @@ SETS = {
     "malachite": dict(fn=malachite, font="cinzel-latin-800-normal", scale=.9, emissive=[1, 1, 1], ext=clear(.3, .34)),
 }
 
-ALL = {**SETS, **CANDIDATES}
+ALL = {**SETS, **CANDIDATES, **CONCEPTS}
 
 
 def job(a):
@@ -285,7 +286,7 @@ if __name__ == "__main__":
     ap.add_argument("--jobs", type=int, default=4)
     o = ap.parse_args()
     dice = o.dice.split(",")
-    sets = [s for k in o.sets.split(",") for s in (CANDIDATES if k == "candidates" else [k])]
+    sets = [s for k in o.sets.split(",") for s in (CONCEPTS if k == "candidates" else [k])]
     jobs = [(SHAPE.get(d, d), [d], [s], o.out) for d in dice for s in sets]
     with Pool(o.jobs, maxtasksperchild=4) as pool:
         for line in pool.imap_unordered(job, jobs):

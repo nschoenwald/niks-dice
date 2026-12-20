@@ -39,9 +39,40 @@ export const SHIPPED = {
     elderwood: ["Elderwood", "Ancient oak with moss creeping in from the edges.", "Nature and fey"],
     thornwood: ["Thornwood", "Silver briars and dark roses on midnight velvet.", "Nature and fey"],
     moonpetal: ["Moonpetal", "Pearl from the fey courts, strewn with blossoms.", "Nature and fey"],
-    carnival: ["Carnival", "Sugar swirls from a goblin sweet shop.", "Nature and fey"]
+    carnival: ["Carnival", "Sugar swirls from a goblin sweet shop.", "Nature and fey"],
+    sunforged: ["Sunforged", "White gold with sun rays spreading from each number in warm light.", "Magic"],
+    hourglass: ["Hourglass", "Golden sand behind smoky glass, with drifting, glinting grains.", "Magic"],
+    spellbook: ["Spellbook", "Dense lines of invented script on dark pages with gilded edges.", "Magic"],
+    feywilddusk: ["Feywild Dusk", "Teal and magenta twilight with fireflies blinking between the ferns.", "Magic"],
+    hexfire: ["Hexfire", "Charcoal, licked by cold green and violet flames.", "Magic"],
+    wildsurge: ["Wild Surge", "Clashing colors, swirled like wet paint, in light that runs through the rainbow.", "Magic"],
+    eclipse: ["Eclipse", "A black sun with a burning corona on every face.", "Magic"],
+    mimic: ["Mimic", "A treasure chest whose seams are full of teeth, with watching eyes and a tongue.", "Creatures"],
+    whitedragon: ["White Dragon", "Ivory scales, rimmed with frost, with cold light between them.", "Creatures"],
+    blackdragon: ["Black Dragon", "Wet black scales with acid seeping through.", "Creatures"],
+    kraken: ["Kraken", "Deep purple skin, framed by tentacles with rows of suckers.", "Creatures"],
+    spiderqueen: ["Spider Queen", "Silver webs on black chitin, and spiders with a red hourglass.", "Creatures"],
+    phoenix: ["Phoenix", "Layered feathers from crimson to gold, with embers at the tips.", "Creatures"],
+    lapis: ["Lapis Throne", "Deep blue lapis with gold flecks and fine gold inlay.", "Stone and glass"],
+    bloodstone: ["Bloodstone", "Dark green jasper spattered with red, in pewter.", "Stone and glass"],
+    mosaic: ["Mosaic", "Small glazed tiles in sea colors with golden grout.", "Stone and glass"],
+    delft: ["Delft", "White glazed ceramic with ships, mills and flowers painted in blue.", "Stone and glass"],
+    dragonhoard: ["Dragon Hoard", "Every face is a heap of gold coins with a few gems.", "Craft"],
+    tapestry: ["Royal Tapestry", "Woven burgundy and gold with lilies and heraldic borders.", "Craft"],
+    alchemist: ["Alchemist", "Brass fittings around two liquids that swirl into each other.", "Craft"],
+    autumncourt: ["Autumn Court", "Layers of red, orange and golden leaves with copper numbers.", "Nature and fey"],
+    coralreef: ["Coral Reef", "Corals, shells and starfish in clear turquoise water.", "Nature and fey"]
 };
 
 // ["id", "Name", "Description", "Theme", "optional glow, see scripts/sets.js"]
+// Nik said no to these on 2026-12-20
 export const CANDIDATES = [
+    ["owlbear","Owlbear","Brown and cream feathers that run into shaggy fur, with claw marks.","Creatures"],
+    ["swarm","Swarm","Beetles upon beetles, shimmering green and violet.","Creatures"],
+    ["fossilbed","Fossil Bed","Pale limestone with ammonites, ferns and small bones.","Stone and glass"],
+    ["taverntable","Tavern Table","Scarred wood with mug rings, carvings and candle wax.","Craft"],
+    ["vault","Ironclad Vault","Riveted black iron, padlocks and keyholes with gold shining inside.","Craft"],
+    ["scrimshaw","Scrimshaw","Polished bone, engraved with ships, whales and sea serpents.","Craft"],
+    ["mycelium","Mycelium","Dark earth with glowing mushrooms and pulsing threads.","Nature and fey","0.75 + 0.45 * sin(t * 1.5 - length(p - vec3(40.0, 50.0, 20.0)) * 0.08)"],
+    ["desertmirage","Desert Mirage","Wind-rippled dunes under a hot evening sky.","Nature and fey"]
 ].map(([id, name, text, theme, glow]) => ({ id, name, text, theme, glow }));

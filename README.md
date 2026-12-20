@@ -1,8 +1,8 @@
 # Nik's Dice
 
-38 original 3D dice sets for **[Dice So Nice](https://gitlab.com/riccisi/foundryvtt-dice-so-nice)**.
+60 original 3D dice sets for **[Dice So Nice](https://gitlab.com/riccisi/foundryvtt-dice-so-nice)**.
 
-![The d20 of all 38 dice sets](docs/preview.webp)
+![The d20 of all 60 dice sets](docs/preview.webp)
 
 ---
 
@@ -31,6 +31,19 @@
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/sets/voidglass.webp" alt="Voidglass: all nine dice"><br><b>Voidglass</b> ✨<br>Black glass, shattered, with violet light in the breaks.</td>
+<td width="50%" valign="top"><img src="docs/sets/sunforged.webp" alt="Sunforged: all nine dice"><br><b>Sunforged</b> ✨<br>White gold with sun rays spreading from each number in warm light.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/hourglass.webp" alt="Hourglass: all nine dice"><br><b>Hourglass</b> ✨<br>Golden sand behind smoky glass, with drifting, glinting grains.</td>
+<td width="50%" valign="top"><img src="docs/sets/spellbook.webp" alt="Spellbook: all nine dice"><br><b>Spellbook</b><br>Dense lines of invented script on dark pages with gilded edges.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/feywilddusk.webp" alt="Feywild Dusk: all nine dice"><br><b>Feywild Dusk</b> ✨<br>Teal and magenta twilight with fireflies blinking between the ferns.</td>
+<td width="50%" valign="top"><img src="docs/sets/hexfire.webp" alt="Hexfire: all nine dice"><br><b>Hexfire</b> ✨<br>Charcoal, licked by cold green and violet flames.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/wildsurge.webp" alt="Wild Surge: all nine dice"><br><b>Wild Surge</b> ✨<br>Clashing colors, swirled like wet paint, in light that runs through the rainbow.</td>
+<td width="50%" valign="top"><img src="docs/sets/eclipse.webp" alt="Eclipse: all nine dice"><br><b>Eclipse</b> ✨<br>A black sun with a burning corona on every face.</td>
 </tr>
 </table>
 
@@ -52,6 +65,18 @@
 <tr>
 <td width="50%" valign="top"><img src="docs/sets/thousandeyes.webp" alt="Thousand Eyes: all nine dice"><br><b>Thousand Eyes</b> ✨<br>Something is looking back: wet flesh covered in eyes.</td>
 <td width="50%" valign="top"><img src="docs/sets/mindmaze.webp" alt="Mindmaze: all nine dice"><br><b>Mindmaze</b> ✨<br>Pulsing violet folds, like the thoughts of an alien mind.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/mimic.webp" alt="Mimic: all nine dice"><br><b>Mimic</b><br>A treasure chest whose seams are full of teeth, with watching eyes and a tongue.</td>
+<td width="50%" valign="top"><img src="docs/sets/whitedragon.webp" alt="White Dragon: all nine dice"><br><b>White Dragon</b> ✨<br>Ivory scales, rimmed with frost, with cold light between them.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/blackdragon.webp" alt="Black Dragon: all nine dice"><br><b>Black Dragon</b> ✨<br>Wet black scales with acid seeping through.</td>
+<td width="50%" valign="top"><img src="docs/sets/kraken.webp" alt="Kraken: all nine dice"><br><b>Kraken</b><br>Deep purple skin, framed by tentacles with rows of suckers.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/spiderqueen.webp" alt="Spider Queen: all nine dice"><br><b>Spider Queen</b><br>Silver webs on black chitin, and spiders with a red hourglass.</td>
+<td width="50%" valign="top"><img src="docs/sets/phoenix.webp" alt="Phoenix: all nine dice"><br><b>Phoenix</b> ✨<br>Layered feathers from crimson to gold, with embers at the tips.</td>
 </tr>
 </table>
 
@@ -76,6 +101,14 @@
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="docs/sets/cathedral.webp" alt="Cathedral: all nine dice"><br><b>Cathedral</b><br>Stained glass in lead, lit from within.</td>
+<td width="50%" valign="top"><img src="docs/sets/lapis.webp" alt="Lapis Throne: all nine dice"><br><b>Lapis Throne</b><br>Deep blue lapis with gold flecks and fine gold inlay.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/bloodstone.webp" alt="Bloodstone: all nine dice"><br><b>Bloodstone</b><br>Dark green jasper spattered with red, in pewter.</td>
+<td width="50%" valign="top"><img src="docs/sets/mosaic.webp" alt="Mosaic: all nine dice"><br><b>Mosaic</b><br>Small glazed tiles in sea colors with golden grout.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/delft.webp" alt="Delft: all nine dice"><br><b>Delft</b><br>White glazed ceramic with ships, mills and flowers painted in blue.</td>
 </tr>
 </table>
 
@@ -98,6 +131,13 @@
 <td width="50%" valign="top"><img src="docs/sets/saddler.webp" alt="Saddler: all nine dice"><br><b>Saddler</b><br>Tooled leather, stitched along every edge.</td>
 <td width="50%" valign="top"><img src="docs/sets/cartographer.webp" alt="Cartographer: all nine dice"><br><b>Cartographer</b><br>An old map: coasts, hills and sea on yellowed parchment.</td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/dragonhoard.webp" alt="Dragon Hoard: all nine dice"><br><b>Dragon Hoard</b><br>Every face is a heap of gold coins with a few gems.</td>
+<td width="50%" valign="top"><img src="docs/sets/tapestry.webp" alt="Royal Tapestry: all nine dice"><br><b>Royal Tapestry</b><br>Woven burgundy and gold with lilies and heraldic borders.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/alchemist.webp" alt="Alchemist: all nine dice"><br><b>Alchemist</b> ✨<br>Brass fittings around two liquids that swirl into each other.</td>
+</tr>
 </table>
 
 ### Nature and fey
@@ -110,6 +150,10 @@
 <tr>
 <td width="50%" valign="top"><img src="docs/sets/moonpetal.webp" alt="Moonpetal: all nine dice"><br><b>Moonpetal</b><br>Pearl from the fey courts, strewn with blossoms.</td>
 <td width="50%" valign="top"><img src="docs/sets/carnival.webp" alt="Carnival: all nine dice"><br><b>Carnival</b><br>Sugar swirls from a goblin sweet shop.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/sets/autumncourt.webp" alt="Autumn Court: all nine dice"><br><b>Autumn Court</b><br>Layers of red, orange and golden leaves with copper numbers.</td>
+<td width="50%" valign="top"><img src="docs/sets/coralreef.webp" alt="Coral Reef: all nine dice"><br><b>Coral Reef</b><br>Corals, shells and starfish in clear turquoise water.</td>
 </tr>
 </table>
 
@@ -148,7 +192,7 @@ In Foundry's **Add-on Modules** tab, click **Install Module** and paste this man
 https://github.com/nschoenwald/niks-dice/releases/latest/download/module.json
 ```
 
-The download is about 165 MB.
+The download is about 315 MB.
 
 ---
 

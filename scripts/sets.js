@@ -5,6 +5,7 @@ const BREATH = "0.8 + 0.3 * sin(t * 0.9 + dot(p, vec3(0.02, 0.03, 0.02)))";
 /**
  * The dice sets of the module. The id is also the folder in models/ and the key of the name in the language files.
  * glow: GLSL expression that multiplies the light of the die, for sets with an animated glow.
+ * One number for all colours, or a vec3 for red, green and blue.
  * It can use `t` (seconds), `p` (position on the die, about -100 to 100) and `c` (colour of the glow).
  */
 export const SETS = [
@@ -56,7 +57,36 @@ export const SETS = [
     { id: "elderwood" },
     { id: "thornwood" },
     { id: "moonpetal" },
-    { id: "carnival" }
+    { id: "carnival" },
+    // The whole sun swells slowly
+    { id: "sunforged", glow: "0.85 + 0.35 * sin(t * 0.9)" },
+    // Glinting grains of sand
+    { id: "hourglass", glow: "0.75 + 0.5 * sin(t * 2.2 + p.y * 0.3 + p.x * 0.9) * sin(t * 1.4 + p.z * 0.7)" },
+    { id: "spellbook" },
+    // Only the fireflies blink: they are the yellow light
+    { id: "feywilddusk", glow: "mix(1.0, 0.65 + 0.75 * sin(t * 1.6 + p.x * 0.31 + p.y * 0.23) * sin(t * 1.1 + p.z * 0.27), smoothstep(0.05, 0.3, c.r - c.b))" },
+    // Flames that flicker upwards
+    { id: "hexfire", glow: "0.75 + 0.3 * sin(t * 4.0 - p.y * 0.1 + 2.0 * sin(t * 1.7 + p.x * 0.07)) * sin(t * 2.6 + p.z * 0.09) + 0.15 * sin(t * 1.1)" },
+    // Red, green and blue take turns: the light runs through the rainbow
+    { id: "wildsurge", glow: "0.65 + 0.6 * cos(t * 0.9 + dot(p, vec3(0.03, 0.04, 0.02)) + vec3(0.0, 2.1, 4.2))" },
+    // A restless corona
+    { id: "eclipse", glow: "0.85 + 0.25 * sin(t * 1.2 + dot(p, vec3(0.09, 0.07, 0.08))) + 0.1 * sin(t * 3.1 + p.x * 0.2)" },
+    { id: "mimic" },
+    { id: "whitedragon", glow: WAVE },
+    { id: "blackdragon", glow: WAVE },
+    { id: "kraken" },
+    { id: "spiderqueen" },
+    { id: "phoenix", glow: WAVE },
+    { id: "lapis" },
+    { id: "bloodstone" },
+    { id: "mosaic" },
+    { id: "delft" },
+    { id: "dragonhoard" },
+    { id: "tapestry" },
+    // The two liquids glow in turn
+    { id: "alchemist", glow: "0.85 + 0.4 * sin(t * 1.3 + dot(p, vec3(0.05, 0.04, 0.06)) + (c.r > c.b ? 0.0 : 3.14))" },
+    { id: "autumncourt" },
+    { id: "coralreef" }
 ];
 
 /**
@@ -74,7 +104,7 @@ export function addGlowToShader(shader, glow, time) {
     shader.fragmentShader = `
         uniform float niksDiceTime;
         varying vec3 vNiksDicePosition;
-        float niksDiceGlow(float t, vec3 p, vec3 c) { return ${glow}; }
+        vec3 niksDiceGlow(float t, vec3 p, vec3 c) { return vec3(${glow}); }
         ${shader.fragmentShader}
     `.replace(
         "#include <emissivemap_fragment>",
