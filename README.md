@@ -172,11 +172,13 @@ Every set has a d2, d4, d6, d8, d10, d12, d20, d100 and a fudge die (Fate die, `
 ## Use
 
 1. Open the settings of Dice So Nice and go to the appearance of your dice.
-2. Pick a set under **Nik's Dice** in the list of dice presets, for all dice or for a single die type.
+2. Pick a set under **Nik's Dice** in the **Dice Pack** list, for all dice or for a single die type. Every set shows a picture of its d20.
 
 Every player chooses their own dice, and everyone sees them. The colors, textures, materials and fonts of Dice So Nice don't change these dice: their look is part of the model.
 
-**Animated glow:** Sets marked with ✨ have this option below the preset. Turn it off if you prefer a steady light.
+**Animated glow:** Sets marked with ✨ have this option below the preset. Turn it off if you prefer a steady light. Dice lying on the table then also need less graphics power.
+
+**Sounds:** Metal sets sound like metal when their dice hit each other: Runeforged, Clockwork, Damascus, Chainmail, Rustbound, Verdigris, Dragon Hoard, Gold Dragon and Sunforged. Elderwood and Mimic sound like wood.
 
 ---
 
@@ -188,7 +190,7 @@ Every player chooses their own dice, and everyone sees them. The colors, texture
 
 Works with any game system.
 
-**Required:** [Dice So Nice](https://gitlab.com/riccisi/foundryvtt-dice-so-nice) 6.2.8 or newer.
+**Required:** [Dice So Nice](https://gitlab.com/riccisi/foundryvtt-dice-so-nice) 7.0.0 or newer.
 
 ---
 

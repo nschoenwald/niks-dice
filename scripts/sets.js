@@ -7,6 +7,7 @@ const BREATH = "0.8 + 0.3 * sin(t * 0.9 + dot(p, vec3(0.02, 0.03, 0.02)))";
  * glow: GLSL expression that multiplies the light of the die, for sets with an animated glow.
  * One number for all colours, or a vec3 for red, green and blue.
  * It can use `t` (seconds), `p` (position on the die, about -100 to 100) and `c` (colour of the glow).
+ * sounds: sound of the dice when they hit each other ("metal" or "wood" of Dice So Nice), otherwise plastic.
  */
 export const SETS = [
     // Slow waves that crawl through the tunnels
@@ -18,7 +19,7 @@ export const SETS = [
         id: "starfall",
         glow: "mix(1.0, 0.7 + 0.5 * sin(t * 2.0 + p.x * 0.9 + p.y * 1.3) * sin(t * 1.3 + p.z * 1.1 + p.x * 0.4), smoothstep(0.08, 0.25, min(c.r, min(c.g, c.b))))"
     },
-    { id: "runeforged" },
+    { id: "runeforged", sounds: "metal" },
     { id: "rimefrost" },
     { id: "malachite" },
     // Two beats like a heart
@@ -36,7 +37,7 @@ export const SETS = [
     { id: "reddragon", glow: WAVE },
     { id: "greendragon", glow: WAVE },
     { id: "bluedragon", glow: WAVE },
-    { id: "golddragon" },
+    { id: "golddragon", sounds: "metal" },
     // Barely moving
     { id: "thousandeyes", glow: "0.85 + 0.2 * sin(t * 0.8 + p.x * 0.05)" },
     { id: "mindmaze", glow: WAVE },
@@ -47,19 +48,19 @@ export const SETS = [
     { id: "nightmarble" },
     { id: "amberlight" },
     { id: "cathedral" },
-    { id: "clockwork" },
-    { id: "damascus" },
-    { id: "chainmail" },
-    { id: "rustbound" },
-    { id: "verdigris" },
+    { id: "clockwork", sounds: "metal" },
+    { id: "damascus", sounds: "metal" },
+    { id: "chainmail", sounds: "metal" },
+    { id: "rustbound", sounds: "metal" },
+    { id: "verdigris", sounds: "metal" },
     { id: "saddler" },
     { id: "cartographer" },
-    { id: "elderwood" },
+    { id: "elderwood", sounds: "wood" },
     { id: "thornwood" },
     { id: "moonpetal" },
     { id: "carnival" },
     // The whole sun swells slowly
-    { id: "sunforged", glow: "0.85 + 0.35 * sin(t * 0.9)" },
+    { id: "sunforged", sounds: "metal", glow: "0.85 + 0.35 * sin(t * 0.9)" },
     // Glinting grains of sand
     { id: "hourglass", glow: "0.75 + 0.5 * sin(t * 2.2 + p.y * 0.3 + p.x * 0.9) * sin(t * 1.4 + p.z * 0.7)" },
     { id: "spellbook" },
@@ -71,7 +72,7 @@ export const SETS = [
     { id: "wildsurge", glow: "0.65 + 0.6 * cos(t * 0.9 + dot(p, vec3(0.03, 0.04, 0.02)) + vec3(0.0, 2.1, 4.2))" },
     // A restless corona
     { id: "eclipse", glow: "0.85 + 0.25 * sin(t * 1.2 + dot(p, vec3(0.09, 0.07, 0.08))) + 0.1 * sin(t * 3.1 + p.x * 0.2)" },
-    { id: "mimic" },
+    { id: "mimic", sounds: "wood" },
     { id: "whitedragon", glow: WAVE },
     { id: "blackdragon", glow: WAVE },
     { id: "kraken" },
@@ -81,7 +82,7 @@ export const SETS = [
     { id: "bloodstone" },
     { id: "mosaic" },
     { id: "delft" },
-    { id: "dragonhoard" },
+    { id: "dragonhoard", sounds: "metal" },
     { id: "tapestry" },
     // The two liquids glow in turn
     { id: "alchemist", glow: "0.85 + 0.4 * sin(t * 1.3 + dot(p, vec3(0.05, 0.04, 0.06)) + (c.r > c.b ? 0.0 : 3.14))" },

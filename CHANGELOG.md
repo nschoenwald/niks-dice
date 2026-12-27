@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [14.4.0] - 2026-12-28
+
+### Added
+- **Pictures in the Dice Pack list:** every set shows its d20 when you choose your dice in Dice So Nice. Before, all sets had the same icon until you loaded a preview.
+- **Matching sounds:** dice of nine metal sets now sound like metal when they hit each other: Runeforged, Clockwork, Damascus, Chainmail, Rustbound, Verdigris, Dragon Hoard, Gold Dragon and Sunforged. Elderwood and Mimic sound like wood.
+
+### Changed
+- **Animated glow turned off:** these dice no longer keep the graphics card busy while they lie on the table.
+- **Dice So Nice 7.0.0 or newer** is now required.
+
 ## [14.3.0] - 2026-12-20
 
 ### Added

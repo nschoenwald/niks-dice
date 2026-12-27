@@ -2,6 +2,7 @@ import { DiceSystem } from "../../dice-so-nice/api.js";
 import { SETS, addGlowToShader } from "./sets.js";
 
 const MODULE_ID = "niks-dice";
+const MODELS = `modules/${MODULE_ID}/models`;
 const DICE = ["d2", "d4", "d6", "d8", "d10", "d12", "d20", "d100", "df"];
 
 /**
@@ -29,17 +30,25 @@ function animateGlow(system, glow) {
     });
 }
 
+// The models of the animated sets contain a motionless animation, which older versions of Dice So Nice needed to keep drawing
+// the glow. Now it would only keep dice from resting while their glow is turned off: Dice So Nice recognizes the shader itself.
+Hooks.on("diceSoNiceModelLoaded", preset => {
+    if (preset.modelFile?.startsWith(`${MODELS}/`)) preset.model.animations = [];
+});
+
 Hooks.once("diceSoNiceReady", dice3d => {
     const group = game.i18n.localize("NIKS_DICE.Group");
-    for (const { id, glow } of SETS) {
+    for (const { id, glow, sounds } of SETS) {
         const system = new DiceSystem(`${MODULE_ID}-${id}`, game.i18n.localize(`NIKS_DICE.Sets.${id}`), "default", group);
+        system.setPicture(`${MODELS}/${id}/picture.webp`);
+        if (sounds) system.setImpactSounds(sounds);
         if (glow) animateGlow(system, glow);
         dice3d.addSystem(system);
         for (const type of DICE) {
             dice3d.addDicePreset({
                 type,
                 labels: "",
-                modelFile: `modules/${MODULE_ID}/models/${id}/${type}.glb`,
+                modelFile: `${MODELS}/${id}/${type}.glb`,
                 system: system.id
             });
         }
